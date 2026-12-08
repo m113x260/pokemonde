@@ -307,7 +307,8 @@ async function loadPokemon() {
       })
     );
 
-    results.forEach(p => grid.appendChild(createCard(p)));
+   allPokemon.push(...results);
+applyFilters();
     offset += limit;
     button.textContent = "Voir davantage de Pokémon";
   } catch(error) {
@@ -317,6 +318,50 @@ async function loadPokemon() {
     loading = false;
     button.disabled = false;
   }
+}
+
+function applyFilters() {
+  const generation = document.getElementById("generationFilter").value;
+  const type = document.getElementById("typeFilter").value;
+  const grid = document.getElementById("pokemonGrid");
+
+  const generations = {
+    1: [1, 151],
+    2: [152, 251],
+    3: [252, 386],
+    4: [387, 493],
+    5: [494, 649],
+    6: [650, 721],
+    7: [722, 809],
+    8: [810, 905],
+    9: [906, 1025]
+  };
+
+  filteredPokemon = allPokemon.filter(p => {
+    const matchesGeneration =
+      generation === "all" ||
+      (
+        p.id >= generations[generation][0] &&
+        p.id <= generations[generation][1]
+      );
+
+    const matchesType =
+      type === "all" ||
+      p.types.some(t => t.type.name === type);
+
+    return matchesGeneration && matchesType;
+  });
+
+  grid.innerHTML = "";
+
+  if (filteredPokemon.length === 0) {
+    grid.innerHTML = '<div class="loading">Aucun Pokémon trouvé.</div>';
+    return;
+  }
+
+  filteredPokemon.forEach(p => {
+    grid.appendChild(createCard(p));
+  });
 }
 
 async function searchPokemon() {
@@ -357,6 +402,12 @@ document.getElementById("searchInput")
   .addEventListener("keydown", e => {
     if (e.key === "Enter") searchPokemon();
   });
+
+document.getElementById("generationFilter")
+  .addEventListener("change", applyFilters);
+
+document.getElementById("typeFilter")
+  .addEventListener("change", applyFilters);
 
 loadPokemon();
 </script>
