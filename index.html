@@ -172,6 +172,32 @@ footer a {color:white}
     <h2>Pokédex national</h2>
     <p class="subtitle">Découvre les premiers Pokémon de notre encyclopédie.</p>
     <div id="pokemonGrid" class="grid">
+      <div class="filters">
+  <select id="generationFilter">
+    <option value="all">Toutes les générations</option>
+    <option value="1">Génération 1 - Kanto</option>
+    <option value="2">Génération 2 - Johto</option>
+    <option value="3">Génération 3 - Hoenn</option>
+    <option value="4">Génération 4 - Sinnoh</option>
+    <option value="5">Génération 5 - Unys</option>
+    <option value="6">Génération 6 - Kalos</option>
+    <option value="7">Génération 7 - Alola</option>
+    <option value="8">Génération 8 - Galar</option>
+    <option value="9">Génération 9 - Paldea</option>
+  </select>
+
+  <select id="typeFilter">
+    <option value="all">Tous les types</option>
+    <option value="fire">Feu</option>
+    <option value="water">Eau</option>
+    <option value="grass">Plante</option>
+    <option value="electric">Électrik</option>
+    <option value="psychic">Psy</option>
+    <option value="dragon">Dragon</option>
+    <option value="ghost">Spectre</option>
+    <option value="fairy">Fée</option>
+  </select>
+</div>
       <div class="loading">Chargement du Pokédex...</div>
     </div>
     <button class="action" id="loadMore" onclick="loadPokemon()">
