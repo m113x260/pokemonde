@@ -171,8 +171,7 @@ footer a {color:white}
   <section id="pokedex">
     <h2>Pokédex national</h2>
     <p class="subtitle">Découvre les premiers Pokémon de notre encyclopédie.</p>
-    <div id="pokemonGrid" class="grid"<div class="filters">
-      <div pokemonGrid.class="filters">
+<div class="filters">
   <select id="generationFilter">
     <option value="all">Toutes les générations</option>
     <option value="1">Génération 1 - Kanto</option>
@@ -198,13 +197,14 @@ footer a {color:white}
     <option value="fairy">Fée</option>
   </select>
 </div>
-      <div class="loading">Chargement du Pokédex...</div>
-    </div>
-    <button class="action" id="loadMore" onclick="loadPokemon()">
-      Voir davantage de Pokémon
-    </button>
-  </section>
 
+<div id="pokemonGrid" class="grid">
+  <div class="loading">Chargement du Pokédex...</div>
+</div>
+<button class="action" id="loadMore" onclick="loadPokemon()">
+  Voir davantage de Pokémon
+</button>
+</section>
   <section id="jeux">
     <h2>Jeux vidéo</h2>
     <p class="subtitle">Retrouve les différentes générations Pokémon.</p>
