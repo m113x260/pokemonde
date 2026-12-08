@@ -236,11 +236,17 @@ footer a {color:white}
 
 <script>
 const API = "https://pokeapi.co/api/v2/";
-let offset = 0;
-const limit = 20;
-let loading = false;let allPokemon = [];
-let filteredPokemon = [];
 
+const limit = 20;
+const totalPokemon = 1025;
+
+let offset = 0;
+let loading = false;
+let dataLoaded = false;
+
+let allPokemon = [];
+let filteredPokemon = [];
+let displayedCount = 0;
 const typeNames = {
   normal:"Normal", fire:"Feu", water:"Eau", electric:"Électrik",
   grass:"Plante", ice:"Glace", fighting:"Combat", poison:"Poison",
@@ -282,36 +288,55 @@ function createCard(p) {
   return card;
 }
 
+
 async function loadPokemon() {
   if (loading) return;
-  loading = true;
+
   const button = document.getElementById("loadMore");
+
+  if (dataLoaded) {
+    displayedCount += limit;
+    applyFilters();
+    return;
+  }
+
+  loading = true;
   button.disabled = true;
   button.textContent = "Chargement...";
 
   try {
     const response = await fetch(
-      `${API}pokemon?limit=${limit}&offset=${offset}`
+      `${API}pokemon?limit=${totalPokemon}&offset=0`
     );
+
     if (!response.ok) throw new Error("API indisponible");
+
     const data = await response.json();
+    const results = [];
 
-    const grid = document.getElementById("pokemonGrid");
-    if (offset === 0) grid.innerHTML = "";
+    for (let i = 0; i < data.results.length; i += 20) {
+      const batch = await Promise.all(
+        data.results.slice(i, i + 20).map(async item => {
+          const res = await fetch(item.url);
+          if (!res.ok) throw new Error("Erreur Pokémon");
+          return res.json();
+        })
+      );
 
-    const results = await Promise.all(
-      data.results.map(async item => {
-        const res = await fetch(item.url);
-        if (!res.ok) throw new Error("Erreur Pokémon");
-        return res.json();
-      })
-    );
+      results.push(...batch);
+      button.textContent =
+        `Chargement ${results.length}/${totalPokemon}...`;
+    }
 
-   allPokemon.push(...results);
-applyFilters();
-    offset += limit;
+    allPokemon = results;
+    dataLoaded = true;
+    displayedCount = limit;
+
+    applyFilters();
+
     button.textContent = "Voir davantage de Pokémon";
-  } catch(error) {
+
+  } catch (error) {
     button.textContent = "Réessayer";
     alert("Impossible de charger le Pokédex. Vérifie ta connexion.");
   } finally {
@@ -319,6 +344,7 @@ applyFilters();
     button.disabled = false;
   }
 }
+
 
 function applyFilters() {
   const generation = document.getElementById("generationFilter").value;
@@ -359,9 +385,9 @@ function applyFilters() {
     return;
   }
 
-  filteredPokemon.forEach(p => {
-    grid.appendChild(createCard(p));
-  });
+  filteredPokemon.slice(0, displayedCount).forEach(p => {
+  grid.appendChild(createCard(p));
+});
 }
 
 async function searchPokemon() {
