@@ -118,6 +118,57 @@ footer a {color:white}
   .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .pokemon img {width:105px;height:105px}
 }
+/* Fenêtre des fiches Pokémon */
+.pokemon-modal {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(15,20,35,.82);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.pokemon-modal-content {
+  position:relative;
+  background:white;
+  width:100%;
+  max-width:850px;
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 10px 40px #0005;
+}
+
+.close-modal {
+  position:sticky;
+  top:0;
+  float:right;
+  border:0;
+  background:var(--red);
+  color:white;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  font-size:20px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:2;
+}
+
+@media(max-width:600px) {
+  .pokemon-modal {
+    padding:8px;
+  }
+  .pokemon-modal-content {
+    max-height:95vh;
+    padding:18px;
+    border-radius:15px;
+  }
+}
+
 </style>
 </head>
 
