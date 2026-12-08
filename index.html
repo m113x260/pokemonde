@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e94343">
+<meta name="description" content="Pokémonde, ton encyclopédie Pokémon complète.">
+<title>Pokémonde — Encyclopédie Pokémon</title>
+
+<style>
+:root {
+  --red:#e94343;
+  --dark:#202638;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --muted:#758096;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+header {
+  background:white;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 12px #17203312;
+}
+.logo {font-size:25px;font-weight:900;color:var(--red)}
+.logo span {color:var(--dark)}
+nav {display:flex;gap:18px;flex-wrap:wrap}
+nav a {text-decoration:none;color:var(--dark);font-weight:bold;font-size:14px}
+nav a:hover {color:var(--red)}
+.hero {
+  background:linear-gradient(120deg,#e94343,#f58b57);
+  color:white;
+  padding:65px 6%;
+  text-align:center;
+}
+.hero h1 {font-size:clamp(32px,6vw,55px);margin:0 0 15px}
+.hero p {font-size:17px;line-height:1.6}
+.search {
+  max-width:600px;
+  margin:25px auto 0;
+  display:flex;
+  background:white;
+  padding:7px;
+  border-radius:14px;
+}
+.search input {
+  flex:1;min-width:0;border:0;outline:0;
+  padding:13px;font-size:16px;
+}
+.search button {
+  background:var(--dark);color:white;border:0;
+  border-radius:10px;padding:0 20px;font-weight:bold;
+}
+main {max-width:1200px;margin:auto;padding:35px 5%}
+h2 {font-size:25px;margin-bottom:8px}
+.subtitle {color:var(--muted);margin-top:0}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:14px;margin:25px 0 40px;
+}
+.category {
+  background:white;border-radius:15px;padding:22px 12px;
+  text-align:center;text-decoration:none;color:var(--dark);
+  font-weight:bold;box-shadow:0 4px 15px #1720330b;
+}
+.category .symbol {font-size:30px;display:block;margin-bottom:10px}
+.category:hover {transform:translateY(-3px);color:var(--red)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:16px;margin-top:22px;
+}
+.pokemon {
+  background:white;border-radius:17px;padding:15px;
+  text-align:center;box-shadow:0 4px 15px #1720330b;
+  cursor:pointer;transition:.2s;
+}
+.pokemon:hover {transform:translateY(-4px)}
+.pokemon img {width:120px;height:120px;object-fit:contain}
+.pokemon .number {color:var(--muted);font-size:12px}
+.pokemon h3 {margin:8px 0;text-transform:capitalize}
+.types {display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.type {
+  padding:5px 9px;border-radius:20px;
+  color:white;font-size:11px;font-weight:bold;
+}
+.loading {text-align:center;padding:25px;color:var(--muted)}
+.action {
+  display:block;margin:25px auto;padding:13px 25px;
+  background:var(--red);color:white;border:0;
+  border-radius:10px;font-weight:bold;font-size:15px;
+}
+footer {
+  text-align:center;padding:30px;background:var(--dark);
+  color:white;margin-top:40px;font-size:13px;line-height:1.8;
+}
+footer a {color:white}
+@media(max-width:650px) {
+  header {flex-wrap:wrap}
+  nav {width:100%;gap:13px}
+  nav a {font-size:12px}
+  .hero {padding:45px 5%}
+  main {padding:25px 4%}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pokemon img {width:105px;height:105px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">Poké<span>monde</span></div>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#pokedex">Pokédex</a>
+    <a href="#univers">Univers</a>
+    <a href="#cartes">Cartes</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Bienvenue dans Pokémonde !</h1>
+  <p>Explore le monde Pokémon et découvre tous ses secrets.</p>
+  <div class="search">
+    <input id="searchInput" type="search"
+      placeholder="Rechercher un Pokémon ou son numéro...">
+    <button onclick="searchPokemon()">Rechercher</button>
+  </div>
+</section>
+
+<main>
+  <section id="univers">
+    <h2>Explorer Pokémonde</h2>
+    <p class="subtitle">Toutes les rubriques de ton encyclopédie.</p>
+    <div class="categories">
+      <a class="category" href="#pokedex">
+        <span class="symbol">📖</span>Pokédex
+      </a>
+      <a class="category" href="#jeux">
+        <span class="symbol">🎮</span>Jeux vidéo
+      </a>
+      <a class="category" href="#anime">
+        <span class="symbol">📺</span>Anime
+      </a>
+      <a class="category" href="#cartes">
+        <span class="symbol">🃏</span>Cartes Pokémon
+      </a>
+      <a class="category" href="#guides">
+        <span class="symbol">🧭</span>Guides
+      </a>
+      <a class="category" href="#objets">
+        <span class="symbol">🎒</span>Objets
+      </a>
+    </div>
+  </section>
+
+  <section id="pokedex">
+    <h2>Pokédex national</h2>
+    <p class="subtitle">Découvre les premiers Pokémon de notre encyclopédie.</p>
+    <div id="pokemonGrid" class="grid">
+      <div class="loading">Chargement du Pokédex...</div>
+    </div>
+    <button class="action" id="loadMore" onclick="loadPokemon()">
+      Voir davantage de Pokémon
+    </button>
+  </section>
+
+  <section id="jeux">
+    <h2>Jeux vidéo</h2>
+    <p class="subtitle">Retrouve les différentes générations Pokémon.</p>
+  </section>
+  <section id="anime">
+    <h2>Anime et films</h2>
+    <p class="subtitle">Découvre les aventures de l'univers Pokémon.</p>
+  </section>
+  <section id="cartes">
+    <h2>Cartes Pokémon</h2>
+    <p class="subtitle">Un espace dédié au jeu de cartes à collectionner.</p>
+  </section>
+  <section id="guides">
+    <h2>Guides et astuces</h2>
+  </section>
+  <section id="objets">
+    <h2>Objets Pokémon</h2>
+  </section>
+</main>
+
+<footer>
+  <strong>Pokémonde</strong><br>
+  Encyclopédie Pokémon personnelle.<br>
+  Données Pokémon fournies par
+  <a href="https://pokeapi.co/" target="_blank">PokéAPI</a>.<br>
+  Pokémon est une marque appartenant à ses ayants droit.
+  Site indépendant, non officiel.
+</footer>
+
+<script>
+const API = "https://pokeapi.co/api/v2/";
+let offset = 0;
+const limit = 20;
+let loading = false;
+
+const typeNames = {
+  normal:"Normal", fire:"Feu", water:"Eau", electric:"Électrik",
+  grass:"Plante", ice:"Glace", fighting:"Combat", poison:"Poison",
+  ground:"Sol", flying:"Vol", psychic:"Psy", bug:"Insecte",
+  rock:"Roche", ghost:"Spectre", dragon:"Dragon", dark:"Ténèbres",
+  steel:"Acier", fairy:"Fée"
+};
+
+const typeColors = {
+  normal:"#9299a4",fire:"#ee8130",water:"#6390f0",
+  electric:"#f7d02c",grass:"#7ac74c",ice:"#96d9d6",
+  fighting:"#c22e28",poison:"#a33ea1",ground:"#e2bf65",
+  flying:"#a98ff3",psychic:"#f95587",bug:"#a6b91a",
+  rock:"#b6a136",ghost:"#735797",dragon:"#6f35fc",
+  dark:"#705746",steel:"#b7b7ce",fairy:"#d685ad"
+};
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase()+text.slice(1);
+}
+
+function createCard(p) {
+  const image = p.sprites.other["official-artwork"].front_default
+    || p.sprites.front_default;
+  const types = p.types.map(t => {
+    const name = t.type.name;
+    return `<span class="type" style="background:${typeColors[name]}">
+      ${typeNames[name] || name}</span>`;
+  }).join("");
+
+  const card = document.createElement("article");
+  card.className = "pokemon";
+  card.innerHTML = `
+    <div class="number">N° ${String(p.id).padStart(4,"0")}</div>
+    <img src="${image || ""}" alt="${p.name}" loading="lazy">
+    <h3>${capitalize(p.name)}</h3>
+    <div class="types">${types}</div>`;
+  card.addEventListener("click", () => showDetails(p));
+  return card;
+}
+
+async function loadPokemon() {
+  if (loading) return;
+  loading = true;
+  const button = document.getElementById("loadMore");
+  button.disabled = true;
+  button.textContent = "Chargement...";
+
+  try {
+    const response = await fetch(
+      `${API}pokemon?limit=${limit}&offset=${offset}`
+    );
+    if (!response.ok) throw new Error("API indisponible");
+    const data = await response.json();
+
+    const grid = document.getElementById("pokemonGrid");
+    if (offset === 0) grid.innerHTML = "";
+
+    const results = await Promise.all(
+      data.results.map(async item => {
+        const res = await fetch(item.url);
+        if (!res.ok) throw new Error("Erreur Pokémon");
+        return res.json();
+      })
+    );
+
+    results.forEach(p => grid.appendChild(createCard(p)));
+    offset += limit;
+    button.textContent = "Voir davantage de Pokémon";
+  } catch(error) {
+    button.textContent = "Réessayer";
+    alert("Impossible de charger le Pokédex. Vérifie ta connexion.");
+  } finally {
+    loading = false;
+    button.disabled = false;
+  }
+}
+
+async function searchPokemon() {
+  const query = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+  if (!query) return;
+
+  try {
+    const response = await fetch(
+      API + "pokemon/" + encodeURIComponent(query)
+    );
+    if (!response.ok) throw new Error("Introuvable");
+    const p = await response.json();
+
+    const grid = document.getElementById("pokemonGrid");
+    grid.innerHTML = "";
+    grid.appendChild(createCard(p));
+    document.getElementById("pokedex").scrollIntoView();
+  } catch(error) {
+    alert("Pokémon introuvable. Essaie son nom anglais ou son numéro.");
+  }
+}
+
+function showDetails(p) {
+  const stats = p.stats.map(s =>
+    `${s.stat.name} : ${s.base_stat}`
+  ).join("\n");
+  alert(
+    `${capitalize(p.name)}\n` +
+    `Numéro national : ${p.id}\n` +
+    `Taille : ${p.height/10} m\n` +
+    `Poids : ${p.weight/10} kg\n\n` +
+    `Statistiques :\n${stats}`
+  );
+}
+
+document.getElementById("searchInput")
+  .addEventListener("keydown", e => {
+    if (e.key === "Enter") searchPokemon();
+  });
+
+loadPokemon();
+</script>
+</body>
+</html>
