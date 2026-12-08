@@ -482,18 +482,62 @@ async function searchPokemon() {
   }
 }
 
+
 function showDetails(p) {
-  const stats = p.stats.map(s =>
-    `${s.stat.name} : ${s.base_stat}`
-  ).join("\n");
-  alert(
-    `${capitalize(p.name)}\n` +
-    `Numéro national : ${p.id}\n` +
-    `Taille : ${p.height/10} m\n` +
-    `Poids : ${p.weight/10} kg\n\n` +
-    `Statistiques :\n${stats}`
-  );
+  const modal = document.getElementById("pokemonModal");
+  const details = document.getElementById("pokemonDetails");
+
+  const image =
+    p.sprites.other["official-artwork"].front_default ||
+    p.sprites.front_default;
+
+  const statNames = {
+    hp: "Points de vie",
+    attack: "Attaque",
+    defense: "Défense",
+    "special-attack": "Attaque spéciale",
+    "special-defense": "Défense spéciale",
+    speed: "Vitesse"
+  };
+
+  const types = p.types.map(t => {
+    const name = t.type.name;
+    return `<span class="type" style="background:${typeColors[name]}">
+      ${typeNames[name] || name}
+    </span>`;
+  }).join("");
+
+  const stats = p.stats.map(s => `
+    <p>
+      <strong>${statNames[s.stat.name] || s.stat.name}</strong> :
+      ${s.base_stat}
+    </p>
+  `).join("");
+
+  details.innerHTML = `
+    <div style="text-align:center">
+      <p class="number">N° ${String(p.id).padStart(4,"0")}</p>
+      <h2>${capitalize(p.name)}</h2>
+      <img src="${image || ""}" alt="${p.name}"
+        style="width:220px;max-width:100%;height:220px;object-fit:contain">
+      <div class="types">${types}</div>
+    </div>
+
+    <h3>Informations générales</h3>
+    <p><strong>Taille :</strong> ${p.height / 10} m</p>
+    <p><strong>Poids :</strong> ${p.weight / 10} kg</p>
+
+    <h3>Statistiques de base</h3>
+    ${stats}
+  `;
+
+  modal.style.display = "flex";
 }
+
+function closePokemonModal() {
+  document.getElementById("pokemonModal").style.display = "none";
+}
+
 
 document.getElementById("searchInput")
   .addEventListener("keydown", e => {
