@@ -238,7 +238,8 @@ footer a {color:white}
 const API = "https://pokeapi.co/api/v2/";
 let offset = 0;
 const limit = 20;
-let loading = false;
+let loading = false;let allPokemon = [];
+let filteredPokemon = [];
 
 const typeNames = {
   normal:"Normal", fire:"Feu", water:"Eau", electric:"Électrik",
