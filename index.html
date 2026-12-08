@@ -338,7 +338,24 @@ const typeColors = {
 function capitalize(text) {
   return text.charAt(0).toUpperCase()+text.slice(1);
 }
+const frenchNameCache = {};
 
+async function getFrenchPokemonName(id, fallback) {
+  if (!frenchNameCache[id]) {
+    frenchNameCache[id] = fetch(`${API}pokemon-species/${id}`)
+      .then(response => {
+        if (!response.ok) throw new Error("Traduction indisponible");
+        return response.json();
+      })
+      .then(species =>
+        species.names.find(n => n.language.name === "fr")?.name ||
+        capitalize(fallback)
+      )
+      .catch(() => capitalize(fallback));
+  }
+
+  return frenchNameCache[id];
+}
 function createCard(p) {
   const image = p.sprites.other["official-artwork"].front_default
     || p.sprites.front_default;
@@ -351,10 +368,14 @@ function createCard(p) {
   const card = document.createElement("article");
   card.className = "pokemon";
   card.innerHTML = `
-    <div class="number">N° ${String(p.id).padStart(4,"0")}</div>
-    <img src="${image || ""}" alt="${p.name}" loading="lazy">
-    <h3>${capitalize(p.name)}</h3>
-    <div class="types">${types}</div>`;
+  <div class="number">N° ${String(p.id).padStart(4,"0")}</div>
+  <img src="${image || ""}" alt="${p.name}" loading="lazy">
+  <h3>Chargement...</h3>
+  <div class="types">${types}</div>`;
+
+getFrenchPokemonName(p.id, p.name).then(name => {
+  card.querySelector("h3").textContent = name;
+});
   card.addEventListener("click", () => showDetails(p));
   return card;
 }
